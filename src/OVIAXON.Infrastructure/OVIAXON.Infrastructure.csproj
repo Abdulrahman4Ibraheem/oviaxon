@@ -1,0 +1,146 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <OutputType>Library</OutputType>
+      <TargetFramework>net10.0</TargetFramework>
+      <ImplicitUsings>enable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Extensions\Database\DbCommand\**" />
+    <Compile Remove="Extensions\Database\DbParameter\**" />
+    <EmbeddedResource Remove="Extensions\Database\DbCommand\**" />
+    <EmbeddedResource Remove="Extensions\Database\DbParameter\**" />
+    <None Remove="Extensions\Database\DbCommand\**" />
+    <None Remove="Extensions\Database\DbParameter\**" />
+  </ItemGroup>
+
+	
+	
+	
+	<ItemGroup>
+		<ProjectReference Include="..\OVIAXON.Domain\OVIAXON.Domain.csproj" />
+		<ProjectReference Include="..\OVIAXON.Application\OVIAXON.Application.csproj" />
+	</ItemGroup>
+
+	
+	
+	
+	<ItemGroup>
+		<!-- AWS -->
+		<PackageReference Include="AWSSDK.CertificateManager" Version="4.1.0" />
+		<PackageReference Include="AWSSDK.Core" Version="4.1.0.1" />
+		<PackageReference Include="AWSSDK.KeyManagementService" Version="4.1.0" />
+		<PackageReference Include="AWSSDK.S3" Version="4.1.0" />
+		<PackageReference Include="AWSSDK.SecretsManager" Version="4.1.1" />
+		<PackageReference Include="AWSSDK.SecurityToken" Version="4.1.0" />
+
+		<!-- Azure Key Vault -->
+		<PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.5.2" />
+		<PackageReference Include="Azure.Identity" Version="1.21.0" />
+		<PackageReference Include="Azure.Security.KeyVault.Certificates" Version="4.10.0" />
+		<PackageReference Include="Azure.Security.KeyVault.Keys" Version="4.10.2" />
+		<PackageReference Include="Azure.Security.KeyVault.Secrets" Version="4.12.0" />
+		<PackageReference Include="Google.Api.Gax.Grpc" Version="4.16.0" />
+
+		<!-- Google Cloud -->
+		<PackageReference Include="Google.Apis.Auth" Version="1.78.0" />
+		<PackageReference Include="Google.Cloud.CertificateManager.V1" Version="2.10.0" />
+		<PackageReference Include="Google.Cloud.Kms.V1" Version="3.27.0" />
+		<PackageReference Include="Google.Cloud.SecretManager.V1" Version="3.0.0" />
+
+		<!-- Data access and database providers -->
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+		<PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.SqlServer.Types" Version="170.1000.7" />
+		<PackageReference Include="MySql.Data" Version="26.10.0" />
+		<PackageReference Include="MySqlConnector" Version="3.0.0" />
+		<PackageReference Include="Npgsql" Version="10.0.3" />
+		<PackageReference Include="Npgsql.Json.NET" Version="10.0.3" />
+		<PackageReference Include="Npgsql.NetTopologySuite" Version="10.0.3" />
+		<PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.400" />
+
+		<!-- Spatial data -->
+		<PackageReference Include="NetTopologySuite" Version="2.6.0" />
+		<PackageReference Include="NetTopologySuite.Features" Version="2.2.0" />
+
+		<!-- Resilience, security and memory -->
+		<PackageReference Include="Polly" Version="8.9.1" />
+		<PackageReference Include="Konscious.Security.Cryptography.Argon2" Version="1.3.1" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
+		<PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
+		<PackageReference Include="Microsoft.IO.RecyclableMemoryStream" Version="4.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Options" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="11.0.0" />
+
+		<!-- Address and phone processing -->
+		<PackageReference Include="libphonenumber-csharp" Version="9.0.43" />
+
+		<!-- File and media processing -->
+		<PackageReference Include="FileSignatures" Version="7.3.0" />
+		<PackageReference Include="MetadataExtractor" Version="2.9.3" />
+		<PackageReference Include="Mime-Detective" Version="25.8.1" />
+		<PackageReference Include="Mime-Detective.Definitions.Exhaustive" Version="25.8.1" />
+		<PackageReference Include="OpenMcdf" Version="3.4.0" />
+		<PackageReference Include="SixLabors.ImageSharp" Version="4.1.3" />
+		<PackageReference Include="SixLabors.ImageSharp.Drawing" Version="3.1.3" />
+
+		<!-- Redis -->
+		<PackageReference Include="StackExchange.Redis" Version="3.4.35" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<None Update="ffmpeg\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Folder Include="CloudProviders\Amazon\1_SecretsManager\AwsSecretsManager\" />
+	  <Folder Include="CloudProviders\Amazon\1_SecretsManager\Exceptions\" />
+	  <Folder Include="CloudProviders\Amazon\1_SecretsManager\Models\" />
+	  <Folder Include="CloudProviders\Amazon\1_SecretsManager\Helpers\" />
+	  <Folder Include="CloudProviders\Amazon\1_SecretsManager\Enums\" />
+	  <Folder Include="CloudProviders\Amazon\Mapping\" />
+	  <Folder Include="CloudProviders\Azure\Mapping\" />
+	  <Folder Include="CloudProviders\Google\Abstractions\" />
+	  <Folder Include="CloudProviders\Google\Mapping\" />
+	  <Folder Include="Configurations\Options\CloudProvidersOptions\AmazonOptions\OptionsEnums\" />
+	  <Folder Include="Extensions\Services\Data\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\MySql\Commands\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\MySql\Connections\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\MySql\DataTypes\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\MySql\Migrations\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\MySql\Quoter\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Oracle\Commands\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Oracle\Connections\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Oracle\DataTypes\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Oracle\Migrations\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Oracle\Quoter\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\PostgreSql\Commands\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\PostgreSql\Connections\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\PostgreSql\DataTypes\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\PostgreSql\Migrations\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\PostgreSql\Quoter\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Sqlite\Connections\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Sqlite\Quoter\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Sqlite\Migrations\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Sqlite\DataTypes\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\Sqlite\Commands\" />
+	  <Folder Include="Persistence\ADO\DatabaseProviders\SqlServer\Connections\" />
+	  <Folder Include="Persistence\ADO\Factories\" />
+	  <Folder Include="Security\Secrets\GoogleSecretsClientManager\Core\" />
+	  <Folder Include="Security\Secrets\GoogleSecretsClientManager\DependencyInjection\" />
+	  <Folder Include="Services\ItemsOrdering\Abstractions\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="OVIAXON.Tests" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+# ضبط نهايات الأسطر تلقائياً للملفات النصية
+* text=auto eol=lf
+
+# ملفات الكود والتهيئة بنظام LF
+*.cs text eol=lf
+*.csproj text eol=lf
+*.slnx text eol=lf
+*.props text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+
+# سكربتات ويندوز بنظام CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# الملفات الثنائية (لا تُعدّل نهايات أسطرها أبداً)
+*.dll binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.ico binary

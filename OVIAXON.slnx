@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/OVIAXON.API/OVIAXON.API.csproj" />
+    <Project Path="src/OVIAXON.Application/OVIAXON.Application.csproj" />
+    <Project Path="src/OVIAXON.Domain/OVIAXON.Domain.csproj" />
+    <Project Path="src/OVIAXON.Infrastructure/OVIAXON.Infrastructure.csproj" />
+  </Folder>
+</Solution>

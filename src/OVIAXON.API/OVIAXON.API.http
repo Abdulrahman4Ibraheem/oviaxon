@@ -1,0 +1,6 @@
+@OVIAXON.API_HostAddress = http://localhost:5290
+
+GET {{OVIAXON.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

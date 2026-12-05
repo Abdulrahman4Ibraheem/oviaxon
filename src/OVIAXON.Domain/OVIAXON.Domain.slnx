@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../OVIAXON.Infrastructure/OVIAXON.Infrastructure.csproj" />
+  <Project Path="OVIAXON.Domain.csproj" />
+</Solution>

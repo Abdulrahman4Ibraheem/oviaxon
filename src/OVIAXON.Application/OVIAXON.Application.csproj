@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\OVIAXON.Domain\OVIAXON.Domain.csproj" />
+	</ItemGroup>
+
+	
+	
+	
+	<ItemGroup>
+		<PackageReference Include="Addressing.NET" Version="1.0.2" />
+		<PackageReference Include="Addressing.NET.FluentValidation" Version="1.0.2" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Folder Include="DTOs\EntitiesDTOs\AccountDTOs\" />
+	</ItemGroup>
+
+</Project>

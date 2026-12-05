@@ -1,0 +1,161 @@
+{
+  "Cloud": {
+    "Azure": {
+      "Enabled": true,
+      "ApplicationName": "sample-api",
+      "AuthenticationOptions": {
+        "Source": "Default",
+        "DefaultAzureCredentialOptions": {
+          "ExcludeInteractiveBrowserCredential": true,
+          "TokenOptions": {
+            "AuthorityHost": "https://login.microsoftonline.com",
+            "RetryOptions": {
+              "MaxRetries": 3,
+              "Delay": "00:00:00.8",
+              "MaxDelay": "00:00:30",
+              "Mode": "Exponential",
+              "NetworkTimeout": "00:01:00"
+            }
+          }
+        }
+      },
+      "AppConfigurationOptions": {
+        "Enabled": false,
+        "Endpoint": "https://<app-config-store>.azconfig.io",
+        "Selectors": [
+          { "KeyFilter": "*", "LabelFilter": "Production" }
+        ],
+        "RefreshOptions": {
+          "Enabled": true,
+          "RegisterAll": false,
+          "RefreshInterval": "00:00:30",
+          "Registrations": [
+            { "Key": "app:sentinel", "Label": "Production" }
+          ]
+        },
+        "FeatureFlagOptions": {
+          "Enabled": true,
+          "RefreshInterval": "00:00:30",
+          "Selectors": [
+            {
+              "KeyFilter": "*",
+              "LabelFilter": "Production",
+              "Tags": { "environment": "production" }
+            }
+          ]
+        },
+        "KeyVaultOptions": {
+          "SecretRefreshInterval": "00:01:00"
+        }
+      },
+      "BlobManagerOptions": {
+        "Enabled": false,
+        "ServiceUri": "https://<storage-account>.blob.core.windows.net",
+        "UseManagedIdentity": true,
+        "BlobClientOptions": {
+          "CoreClientOptions": {
+            "RetryOptions": {
+              "MaxRetries": 5,
+              "Delay": "00:00:00.8",
+              "MaxDelay": "00:00:30",
+              "Mode": "Exponential",
+              "NetworkTimeout": "00:01:00"
+            },
+            "DiagnosticsOptions": {
+              "IsLoggingEnabled": true,
+              "IsLoggingContentEnabled": false,
+              "LoggedHeaderNames": [],
+              "LoggedQueryParameters": []
+            }
+          }
+        },
+        "TransferOptions": {
+          "InitialTransferSize": 8388608,
+          "MaximumTransferSize": 8388608,
+          "MaximumConcurrency": 8
+        },
+        "SasOptions": {
+          "Kind": "UserDelegation",
+          "DefaultExpiry": "00:15:00",
+          "RequireHttpsOnly": true,
+          "RequireUserDelegationForProduction": true
+        },
+        "DataProtectionOptions": {
+          "EnableSoftDelete": true,
+          "SoftDeleteRetentionDays": 14,
+          "EnableVersioning": true,
+          "EnableBlobChangeFeed": false
+        }
+      },
+      "CosmosManagerOptions": {
+        "Enabled": false,
+        "AccountEndpoint": "https://<account>.documents.azure.com:443/",
+        "DatabaseName": "application",
+        "ContainerName": "records",
+        "UseManagedIdentity": true,
+        "CosmosClientOptions": {
+          "ConnectionMode": "Direct",
+          "ConsistencyLevel": "Session",
+          "AllowBulkExecution": true,
+          "ApplicationPreferredRegions": [ "Southeast Asia" ],
+          "MaxRetryAttemptsOnRateLimitedRequests": 9,
+          "MaxRetryWaitTimeOnRateLimitedRequests": "00:00:30",
+          "SerializerOptions": {
+            "IgnoreNullValues": false,
+            "Indented": false,
+            "PropertyNamingPolicy": "CamelCase"
+          }
+        }
+      },
+      "ServiceBusManagerOptions": {
+        "Enabled": false,
+        "FullyQualifiedNamespace": "<namespace>.servicebus.windows.net",
+        "UseManagedIdentity": true,
+        "ServiceBusClientOptions": {
+          "TransportType": "AmqpTcp",
+          "RetryOptions": {
+            "Mode": "Exponential",
+            "MaxRetries": 3,
+            "TryTimeout": "00:00:30"
+          }
+        },
+        "ProcessorOptions": {
+          "AutoCompleteMessages": false,
+          "MaxConcurrentCalls": 16,
+          "PrefetchCount": 0,
+          "ReceiveMode": "PeekLock"
+        },
+        "SessionProcessorOptions": {
+          "MaxConcurrentSessions": 8,
+          "MaxConcurrentCallsPerSession": 1,
+          "SessionIdleTimeout": "00:01:00"
+        }
+      },
+      "EventHubManagerOptions": {
+        "Enabled": false,
+        "FullyQualifiedNamespace": "<namespace>.servicebus.windows.net",
+        "EventHubName": "events",
+        "ConsumerGroup": "$Default",
+        "ProducerClientOptions": {
+          "RetryOptions": {
+            "Mode": "Exponential",
+            "MaximumRetries": 3,
+            "TryTimeout": "00:00:30"
+          }
+        },
+        "BufferedProducerOptions": {
+          "EnableIdempotentRetries": true,
+          "MaximumConcurrentSends": 4,
+          "MaximumConcurrentSendsPerPartition": 1,
+          "MaximumEventBufferLengthPerPartition": 1500
+        },
+        "ProcessorClientOptions": {
+          "LoadBalancingStrategy": "Balanced",
+          "LoadBalancingUpdateInterval": "00:00:10",
+          "PrefetchCount": 300,
+          "TrackLastEnqueuedEventProperties": true
+        }
+      }
+    }
+  }
+}
