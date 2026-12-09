@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.Intrinsics.Arm;
 using System.Text;
+using Amazon.Runtime.Internal.Util;
 
 namespace OVIAXON.Infrastructure.Cloud.Google
 {
@@ -104,6 +106,7 @@ namespace OVIAXON.Infrastructure.Cloud.Google
         // -------- Named instances --------
 
         /// <summary>إعدادات معطّلة تماماً (no-op). آمنة لمشاركتها كـ singleton.</summary>
+        
         public static GoogleSecretsClientManagerSettings Disabled { get; } = new()
         {
 
@@ -269,6 +272,15 @@ namespace OVIAXON.Infrastructure.Cloud.Google
                     "Refusing to silently ignore a custom endpoint.",
                     nameof(CustomEndpoint));
             }
+
+            var allowedLocations = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var l in tuning.AllowedLocations ?? [])
+                if (GoogleSecretsEndpoints.NormalizeLocation(l) is { } n)   // "global" يُهمل
+                    allowedLocations.Add(n);
+
+            var defaultLocation = GoogleSecretsEndpoints.NormalizeLocation(Pick(svc.LocationOverride));
+            if (defaultLocation is not null)
+                allowedLocations.Add(defaultLocation);
 
             // 8) Replicas
             ValidateReplicas(ReplicationLocations, nameof(ReplicationLocations));

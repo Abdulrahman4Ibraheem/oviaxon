@@ -42,11 +42,20 @@ namespace OVIAXON.Infrastructure.Cloud.Google
                 conc?.Enabled == false ? 0 :
                 conc?.MaxParallelization ?? 32;
 
+            var allowedLocations = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var locs in tuning.AllowedLocations ?? [])
+                if (GoogleSecretsEndpoints.NormalizeLocation(locs) is { } n)   // "global" يُهمل
+                    allowedLocations.Add(n);
+
+            var defaultLocation = GoogleSecretsEndpoints.NormalizeLocation(Pick(svc.LocationOverride));
+            if (defaultLocation is not null)
+                allowedLocations.Add(defaultLocation);
+
             var settings = new GoogleSecretsClientManagerSettings
             {
 
                 DefaultProjectId = Pick(svc.ProjectIdOverride, defaults?.ProjectId),
-                DefaultLocationId = GoogleSecretsEndpoints.NormalizeLocation(Pick(svc.LocationOverride)),
+                DefaultLocationId = defaultLocation,
                 UniverseDomain = Pick(cloud.ClientOptions?.UniverseDomain,
                                       defaults?.UniverseDomain,
                                       cloud.AuthenticationOptions?.UniverseDomainOverride),

@@ -84,7 +84,10 @@ namespace OVIAXON.Infrastructure.Cloud.Google
             }
 
             int port = uri.Port;
-            if (port < 1 || port > 65535) { error = "Endpoint port is out of range."; return false; }
+            if (port < 1 || port > 65535)
+            { error = "Endpoint port is out of range.";
+                return false;
+            }
 
             string hostOut;
             if (uri.HostNameType == UriHostNameType.IPv6)

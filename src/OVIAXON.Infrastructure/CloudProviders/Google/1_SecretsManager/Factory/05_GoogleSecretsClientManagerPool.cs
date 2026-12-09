@@ -83,6 +83,7 @@ namespace OVIAXON.Infrastructure.Cloud.Google
             return GetClientSlowAsync(key, locationId, cancellationToken);
         }
 
+
         private async ValueTask<SecretManagerServiceClient> GetClientSlowAsync(
             string key,
             string? locationId,

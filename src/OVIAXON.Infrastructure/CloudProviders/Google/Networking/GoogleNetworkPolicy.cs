@@ -3,8 +3,25 @@ namespace OVIAXON.Infrastructure.Cloud.Google
 {
     internal static class GoogleNetworkPolicy
     {
+        public static class GoogleEndpointPolicy
+        {
+            public static bool IsHostAllowed(
+                ReadOnlySpan<char> host,
+                GoogleEndpointSecurityOptions policy,
+                IReadOnlyCollection<string> serviceHosts,   // GoogleManagedServiceHostRegistry.GetHosts(serviceName)
+                IReadOnlyCollection<string> customHosts)    // AllowedCustomHosts
+            {
+                return !policy.EnforceAllowedHosts
+                    || GoogleHostMatcher.MatchesAny(host, serviceHosts)
+                    || GoogleHostMatcher.MatchesAny(host, policy.GloballyAllowedHosts)
+                    || GoogleHostMatcher.MatchesAny(host, customHosts);
+            }
+        };
+
         public static class IpAddressClassifier
         {
+
+
             public static bool IsPrivateOrLinkLocal(IPAddress address)
             {
 
