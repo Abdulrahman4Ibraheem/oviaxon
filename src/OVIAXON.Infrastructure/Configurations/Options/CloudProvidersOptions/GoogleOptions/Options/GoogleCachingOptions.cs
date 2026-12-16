@@ -22,10 +22,24 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         public override string SectionKeyName => "CachingOptions";
 
         public bool Enabled { get; set; } = true;
+
+        /// <summary>Freshness window: served with zero I/O.</summary>
         public TimeSpan? DefaultTtl { get; set; }
-        public int? MaxEntries { get; set; }
-        public bool SlidingExpiration { get; set; }
+
+        /// <summary>Extra window after DefaultTtl in which the old value is served while refreshing.</summary>
+        public TimeSpan? StaleTtl { get; set; }
+
+        /// <summary>How long a failed first load is remembered (protects the provider during outages).</summary>
+        public TimeSpan? NegativeTtl { get; set; }
+
+        /// <summary>Hard cap on an entry's total lifetime.</summary>
         public TimeSpan? AbsoluteExpiration { get; set; }
+
+        /// <summary>Not supported for secrets (rejected by the resolver).</summary>
+        public bool SlidingExpiration { get; set; }
+
+        public int? MaxEntries { get; set; }
+
     }
 
 }

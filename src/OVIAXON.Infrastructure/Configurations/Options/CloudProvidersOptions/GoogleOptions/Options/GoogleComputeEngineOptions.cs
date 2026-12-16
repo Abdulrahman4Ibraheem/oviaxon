@@ -26,6 +26,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         public static readonly TimeSpan DefaultMetadataServerTimeout = TimeSpan.FromSeconds(3);
         public TimeSpan MetadataServerTimeout { get; set; } = DefaultMetadataServerTimeout;
         public int MetadataServerRetryCount { get; set; } = 3;
+
     }
 
 }

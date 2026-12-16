@@ -1,4 +1,4 @@
-﻿
+
 namespace OVIAXON.Infrastructure.Cloud.Google
 {
     /// <summary>
@@ -62,7 +62,7 @@ namespace OVIAXON.Infrastructure.Cloud.Google
             if (CleanupTimeout <= TimeSpan.Zero || CleanupTimeout > TimeSpan.FromMinutes(10))
                 return Fail("CleanupTimeout must be > 0 and <= 10 minutes.", out error);
             if (DisposeDrainTimeout <= TimeSpan.Zero || DisposeDrainTimeout > TimeSpan.FromMinutes(10))
-                return Fail("DisposeDrainTimeout must be > 0 and <= 10 minutes.", out error);
+                return Fail("ShutdownGracePeriod must be > 0 and <= 10 minutes.", out error);
             if (MaxBatchSize is < 1 or > 10_000)
                 return Fail("MaxBatchSize must be 1..10000.", out error);
             if (MaxBatchConcurrency is < 1 or > 64)
@@ -70,7 +70,7 @@ namespace OVIAXON.Infrastructure.Cloud.Google
             if (MaxRegionalClients is < 1 or > 64)
                 return Fail("MaxRegionalClients must be 1..64.", out error);
             if (UpdateConflictRetries is < 0 or > 10)
-                return Fail("UpdateConflictRetries must be 0..10.", out error);
+                return Fail("MaxConflictRetries must be 0..10.", out error);
 
             if (ReplicationLocations is { Length: > 0 } locations)
             {

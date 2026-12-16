@@ -36,6 +36,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         {
             SamplingOptions.Initialize($"{fullSectionName}:{nameof(SamplingOptions)}");
         }
+
     }
 
 }

@@ -72,7 +72,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
             GoogleValidationCollector report)
         {
             GoogleValidationHelpers.ValidateEnum(o.Source, GoogleConfigurationPaths.Authentication + ":Source", report);
-            GoogleValidationHelpers.ValidateTimeout(o.AcquisitionTimeoutOverride, GoogleConfigurationPaths.Authentication + ":AcquisitionTimeoutOverride", report, allowNull: true);
+            GoogleValidationHelpers.ValidateTimeout(o.AcquisitionTimeout, GoogleConfigurationPaths.Authentication + ":AcquisitionTimeout", report, allowNull: true);
             GoogleValidationHelpers.ValidatePositive(o.RefreshAhead, GoogleConfigurationPaths.Authentication + ":RefreshAhead", report, allowNull: true);
             GoogleValidationHelpers.ValidateScopes(o.Scopes, GoogleConfigurationPaths.Authentication + ":Scopes", report);
             GoogleValidationHelpers.ValidateUniverseDomain(o.UniverseDomainOverride, GoogleConfigurationPaths.Authentication + ":UniverseDomainOverride", report);
@@ -228,7 +228,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
                     {
                         if (!security.AllowedTokenHosts.Contains(uri.Host) && security.AllowedTokenHosts.Count > 0)
                             report.Error(GoogleConfigurationPaths.ExternalAccount + ":StsEndpointOptions:CustomTokenUrl", "Custom STS host is not in AllowedTokenHosts.", true);
-                        if (GoogleHostMatcher.IsSandbox(uri.Host) && !security.AllowSandboxStsEndpoint)
+                        if (GoogleHostMatcher.IsSandboxLabel(uri.Host) && !security.AllowSandboxStsEndpoint)
                             report.Error(GoogleConfigurationPaths.ExternalAccount + ":StsEndpointOptions:CustomTokenUrl", "Sandbox STS is disabled by policy.", true);
                     }
                     break;
@@ -397,8 +397,8 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
             GoogleValidationHelpers.ValidatePositive(o.RateLimiterOptions.Window, GoogleConfigurationPaths.Resilience + ":RateLimiterOptions:Window", report);
             GoogleValidationHelpers.ValidateRange(o.RateLimiterOptions.QueueLimit, 0, 100000000, GoogleConfigurationPaths.Resilience + ":RateLimiterOptions:QueueLimit", report);
 
-            GoogleValidationHelpers.ValidateRange(o.ConcurrencyLimiterOptions.MaxParallelization, 1, 1000000, GoogleConfigurationPaths.Resilience + ":ConcurrencyLimiterOptions:MaxParallelization", report);
-            GoogleValidationHelpers.ValidateRange(o.ConcurrencyLimiterOptions.MaxQueuedActions, 0, 100000000, GoogleConfigurationPaths.Resilience + ":ConcurrencyLimiterOptions:MaxQueuedActions", report);
+            GoogleValidationHelpers.ValidateRange(o.ConcurrencyLimiterOptions.MaxParallelizationConcurrentRequests, 1, 1000000, GoogleConfigurationPaths.Resilience + ":ConcurrencyLimiterOptions:MaxParallelizationConcurrentRequests", report);
+            GoogleValidationHelpers.ValidateRange(o.ConcurrencyLimiterOptions.MaxQueuedActionsRequests, 0, 100000000, GoogleConfigurationPaths.Resilience + ":ConcurrencyLimiterOptions:MaxQueuedActionsRequests", report);
         }
 
         public static void ValidateTimeouts(GoogleTimeoutsOptions o, GoogleValidationCollector report)
@@ -504,7 +504,6 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         {
             GoogleValidationHelpers.ValidateEnum(service.FailurePolicy, path + ":FailurePolicy", report);
             GoogleValidationHelpers.ValidateProjectReference(service.ProjectIdOverride, path + ":ProjectIdOverride", report);
-            GoogleValidationHelpers.ValidateRegion(service.RegionOverride, path + ":RegionOverride", report);
             GoogleValidationHelpers.ValidateLocation(service.LocationOverride, path + ":LocationOverride", report);
             GoogleValidationHelpers.ValidateProjectReference(service.QuotaProjectIdOverride, path + ":QuotaProjectIdOverride", report);
             ValidateServiceEndpoint(service.ServiceEndpointOptions, serviceName, path, context.SecurityOptions, report);
@@ -524,8 +523,8 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
                 ValidateCachingOverride(service.CachingOverrideOptions, path + ":CachingOverrideOptions", report);
             if (service.HealthCheckOverrideOptions is not null)
                 ValidateHealthOverride(service.HealthCheckOverrideOptions, path + ":HealthCheckOverrideOptions", report);
-            if (service.RequestTimeoutOverride is not null)
-                GoogleValidationHelpers.ValidatePositive(service.RequestTimeoutOverride, path + ":RequestTimeoutOverride", report);
+            if (service.TimeoutsOverrideOptions?.DefaultRequestTimeout is not null)
+                GoogleValidationHelpers.ValidatePositive(service.TimeoutsOverrideOptions.DefaultRequestTimeout, path + ":DefaultRequestTimeout", report);
         }
 
         public static void ValidateGrpc(GoogleGrpcTransportOptions o, string path, GoogleValidationCollector report)
@@ -620,8 +619,8 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
             if (o.ConcurrencyLimiterOverrideOptions is not null)
             {
                 GoogleConcurrencyLimiterOverrideOptions c = o.ConcurrencyLimiterOverrideOptions;
-                GoogleValidationHelpers.ValidateRange(c.MaxParallelization, 1, 1000000, path + ":ConcurrencyLimiterOptions:MaxParallelization", report, allowNull: true);
-                GoogleValidationHelpers.ValidateRange(c.MaxQueuedActions, 0, 100000000, path + ":ConcurrencyLimiterOptions:MaxQueuedActions", report, allowNull: true);
+                GoogleValidationHelpers.ValidateRange(c.MaxParallelizationConcurrentRequests, 1, 1000000, path + ":ConcurrencyLimiterOptions:MaxParallelizationConcurrentRequests", report, allowNull: true);
+                GoogleValidationHelpers.ValidateRange(c.MaxQueuedActionsRequests, 0, 100000000, path + ":ConcurrencyLimiterOptions:MaxQueuedActionsRequests", report, allowNull: true);
             }
         }
 
@@ -706,7 +705,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
             if (o.StorageIpFilterOptions.Enabled && o.StorageIpFilterOptions.AllowedCidrRanges.Count == 0 && o.StorageIpFilterOptions.AllowedVpcSources.Count == 0)
                 report.Error(path + ":StorageIpFilterOptions", "At least one CIDR range or VPC source is required when the IP filter is enabled.");
             foreach (string cidr in o.StorageIpFilterOptions.AllowedCidrRanges)
-                if (!IPNetwork2.TryParse(cidr, out _))
+                if (!MyIPNetwork.TryParse(cidr, out _))
                     report.Error(path + ":StorageIpFilterOptions:AllowedCidrRanges", $"Invalid CIDR range '{cidr}'.");
             if (!string.IsNullOrWhiteSpace(o.DefaultKmsKeyName) && !GoogleCryptoKeyName.TryParse(o.DefaultKmsKeyName, out _))
                 report.Error(path + ":DefaultKmsKeyName", "DefaultKmsKeyName must be a full Google KMS CryptoKey resource name.");
@@ -998,8 +997,8 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
 
             if (!string.IsNullOrWhiteSpace(o.Path) &&
                 (o.Path.Contains("://", StringComparison.Ordinal) ||
-                 o.Path.Contains("?", StringComparison.Ordinal) ||
-                 o.Path.Contains("#", StringComparison.Ordinal)))
+                 o.Path.Contains('?', StringComparison.Ordinal) ||
+                 o.Path.Contains('#', StringComparison.Ordinal)))
                 report.Error(path + ":Path", "Path must contain an HTTP path only, without scheme, query string, or fragment.");
 
             if (o.Port is < 1 or > 65535)
@@ -2066,7 +2065,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
             if (o.CloudNatOptions.Enabled)
                 GoogleValidationHelpers.ValidateRequiredLength(o.CloudNatOptions.RouterName, 1, 255, path + ":CloudNatOptions:RouterName", report);
             foreach (string cidr in o.AllowedCidrRanges)
-                if (!IPNetwork2.TryParse(cidr, out _))
+                if (!MyIPNetwork.TryParse(cidr, out _))
                     report.Error(path + ":AllowedCidrRanges", $"Invalid CIDR range '{cidr}'.");
         }
 
@@ -2086,9 +2085,10 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
                 return;
 
             ValidateEndpointAddress(o.Endpoint, path + ":ServiceEndpointOptions", security, serviceName, report);
-            GoogleEndpointAddress.TryParse(o.Endpoint, out GoogleEndpointAddress endpoint);
+            if (!GoogleEndpointAddress.TryParse(o.Endpoint, out GoogleEndpointAddress endpoint))
+                return;
             string host = endpoint.Host;
-            bool sandbox = GoogleHostMatcher.IsSandbox(host) || host.Contains("sandbox.", StringComparison.OrdinalIgnoreCase);
+            bool sandbox = GoogleHostMatcher.IsSandboxLabel(host) || host.Contains("sandbox.", StringComparison.OrdinalIgnoreCase);
             bool china = host.EndsWith(".googleapis.cn", StringComparison.OrdinalIgnoreCase);
             bool regional = host.Contains(".rep.googleapis.com", StringComparison.OrdinalIgnoreCase);
 
@@ -2099,7 +2099,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
             if (regional && !security.EndpointSecurityPolicyOptions.AllowRegionalEndpoints)
                 report.Error(path + ":ServiceEndpointOptions", "Regional endpoint is disabled by global security policy.", true);
 
-            if (o.AllowCustomEndpoint && o.AllowedCustomHosts.Count == 0 && !GoogleManagedServiceHostRegistry.GetHosts(serviceName).Any())
+            if (o.AllowCustomEndpoint && o.AllowedCustomHosts.Count == 0 && GoogleManagedServiceHostRegistry.GetHosts(serviceName).Count == 1)
                 report.Error(path + ":AllowedCustomHosts", "Custom endpoint mode requires an explicit allowed-host set.", true);
             foreach (string customHost in o.AllowedCustomHosts)
                 if (!GoogleHostMatcher.IsValidPattern(customHost))
@@ -2185,7 +2185,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
                 !GoogleHostMatcher.MatchesAny(uri.Host, externalSecurity.AllowedSourceHosts))
                 report.Error(GoogleConfigurationPaths.ExternalAccount + ":SourceUrl", "SourceUrl host is not in AllowedSourceHosts.", true);
 
-            if (security.EndpointSecurityPolicyOptions.RejectPrivateRanges && IPAddress.TryParse(uri.Host, out IPAddress? address) && GoogleNetworkPolicy.IpAddressClassifier.IsPrivateOrLinkLocal(address))
+            if (security.EndpointSecurityPolicyOptions.RejectPrivateRanges && IPAddress.TryParse(uri.Host, out IPAddress? address) && ReservedIpClassifier.IsPrivateOrLinkLocal(address))
                 report.Error(GoogleConfigurationPaths.ExternalAccount + ":SourceUrl", "Private/link-local address is forbidden.", true);
 
             ValidateHeaders(headers, GoogleConfigurationPaths.ExternalAccount + ":SourceUrlHeaders", report);

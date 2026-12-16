@@ -21,9 +21,12 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
     {
         public override string SectionKeyName => "ConcurrencyLimiterOptions";
 
-        public bool Enabled { get; set; }
-        public int MaxParallelization { get; set; } = 50;
-        public int MaxQueuedActions { get; set; } = 100;
+        /// <summary>false = no local limit.</summary>
+        public bool Enabled { get; set; } = true;   // كان false: عدم التفعيل افتراضياً يعني بلا حماية
+
+        public int MaxParallelizationConcurrentRequests { get; set; } = 32;   // كان MaxParallelizationConcurrentRequests = 50
+        public int MaxQueuedActionsRequests { get; set; } = 100;
+        public TimeSpan MaxQueueWait { get; set; } = TimeSpan.FromSeconds(30);
     }
 
 }

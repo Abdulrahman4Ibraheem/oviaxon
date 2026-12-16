@@ -48,7 +48,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         public TimeSpan? RequestTimeout { get; set; }
 
         /// <summary>FreezeSet cache TTL.</summary>
-        public GoogleCachingOptions? DefaultCachingOptions { get; set; }
+        public GoogleCachingOptions DefaultCachingOptions { get; set; } = new();
 
         /// <summary>FreezeSet labels applied by this application to created resources.</summary>
         public Dictionary<string, string> ApplicationLabels { get; set; } =
@@ -56,7 +56,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
 
         protected override void InitializeChildren(string fullSectionName)
         {
-            DefaultCachingOptions?.Initialize($"{fullSectionName}:{nameof(DefaultCachingOptions)}");
+            DefaultCachingOptions.Initialize($"{fullSectionName}:{nameof(DefaultCachingOptions)}");
         }
 
     }

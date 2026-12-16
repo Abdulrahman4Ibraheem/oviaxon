@@ -5,6 +5,7 @@ global using System.Collections.Frozen;
 global using System.Text.Json.Nodes;
 global using System.Net.Sockets;
 global using System.Runtime.Versioning;
+global using System.Runtime.ExceptionServices;
 
 global using Microsoft.Extensions.DependencyInjection.Extensions;
 global using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -97,6 +98,7 @@ global using Google.Cloud.CertificateManager.V1;
 global using Google.Cloud.Kms.V1;
 global using Google.Cloud.SecretManager.V1;
 global using Google.Protobuf.WellKnownTypes;
+global using Google.LongRunning;
 // ========== SECURITY / CRYPTO ==========
 
 // ========== SERIALIZATION / JSON ==========

@@ -16,19 +16,17 @@
 	
 	<ItemGroup>
 		<!-- Optional: only if the API configures Azure Key Vault as a configuration provider -->
-		<PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets"
-						  Version="1.5.2" />
+		<PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.5.2" />
 
 		<!-- OpenAPI documentation generation, build-time tooling -->
-		<PackageReference Include="Microsoft.Extensions.ApiDescription.Server"
-						  Version="10.0.12">
+		<PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.12">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="OpenTelemetry" Version="1.22.0" />
 
 		<!-- Swagger: brings its Swagger, SwaggerGen and SwaggerUI dependencies -->
-		<PackageReference Include="Swashbuckle.AspNetCore"
-						  Version="10.2.3" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
 
 		<!-- Serilog -->
 		<PackageReference Include="Serilog" Version="4.4.0" />

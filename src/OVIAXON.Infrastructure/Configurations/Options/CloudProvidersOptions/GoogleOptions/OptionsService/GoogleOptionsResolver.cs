@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Text;
@@ -31,7 +31,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions.Opti
                 root.DefaultsOptions.Location,
                 transport,
                 root.ClientOptions.ApplicationName ?? root.DefaultsOptions.ApplicationName,
-                root.AuthenticationOptions.AcquisitionTimeoutOverride ?? root.DefaultsOptions.AcquisitionTimeout ?? root.TimeoutsOptions.CredentialAcquisitionTimeout,
+                root.AuthenticationOptions.AcquisitionTimeout ?? root.DefaultsOptions.AcquisitionTimeout ?? root.TimeoutsOptions.CredentialAcquisitionTimeout,
                 root.DefaultsOptions.RequestTimeout ?? root.TimeoutsOptions.DefaultRequestTimeout,
                 defaultCaching,
                 Freeze(root.DefaultsOptions.ApplicationLabels));
@@ -117,7 +117,6 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions.Opti
                 serviceName,
                 service.Enabled,
                 service.ProjectIdOverride ?? defaults.ProjectId,
-                service.RegionOverride ?? defaults.Region,
                 service.LocationOverride ?? defaults.Location,
                 service.QuotaProjectIdOverride ?? client.QuotaProjectId,
                 service.ServiceEndpointOptions.Endpoint ?? client.Endpoint,
@@ -130,7 +129,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions.Opti
                 ToEffectiveCaching(MergeCaching(cachingRoot, service.CachingOverrideOptions)),
                 ToEffectiveHealth(MergeHealth(healthRoot, service.HealthCheckOverrideOptions)),
                 service.FailurePolicy,
-                service.RequestTimeoutOverride ?? (service.TimeoutsOverrideOptions?.DefaultRequestTimeout ?? defaults.RequestTimeout ?? timeoutRoot.DefaultRequestTimeout),
+                service.TimeoutsOverrideOptions?.DefaultRequestTimeout ?? defaults.RequestTimeout ?? timeoutRoot.DefaultRequestTimeout,
                 GoogleManagedServiceHostRegistry.GetHosts(serviceName));
         }
 
@@ -227,8 +226,8 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions.Opti
                 ConcurrencyLimiterOptions = new GoogleConcurrencyLimiterOptions
                 {
                     Enabled = o?.ConcurrencyLimiterOverrideOptions?.Enabled ?? root.ConcurrencyLimiterOptions.Enabled,
-                    MaxParallelization = o?.ConcurrencyLimiterOverrideOptions?.MaxParallelization ?? root.ConcurrencyLimiterOptions.MaxParallelization,
-                    MaxQueuedActions = o?.ConcurrencyLimiterOverrideOptions?.MaxQueuedActions ?? root.ConcurrencyLimiterOptions.MaxQueuedActions
+                    MaxParallelizationConcurrentRequests = o?.ConcurrencyLimiterOverrideOptions?.MaxParallelizationConcurrentRequests ?? root.ConcurrencyLimiterOptions.MaxParallelizationConcurrentRequests,
+                    MaxQueuedActionsRequests = o?.ConcurrencyLimiterOverrideOptions?.MaxQueuedActionsRequests ?? root.ConcurrencyLimiterOptions.MaxQueuedActionsRequests
                 }
             };
         }
@@ -264,7 +263,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions.Opti
         private static GoogleEffectiveResilienceSettings ToEffectiveResilience(GoogleResilienceOptions o) =>
             new(new GoogleEffectiveCircuitBreakerSettings(o.CircuitBreakerOptions.Enabled, o.CircuitBreakerOptions.FailureRatio, o.CircuitBreakerOptions.MinimumThroughput, o.CircuitBreakerOptions.SamplingWindowDuration, o.CircuitBreakerOptions.BreakDuration),
                 new GoogleEffectiveRateLimiterSettings(o.RateLimiterOptions.Enabled, o.RateLimiterOptions.Strategy, o.RateLimiterOptions.PermitLimit, o.RateLimiterOptions.Window, o.RateLimiterOptions.QueueLimit),
-                new GoogleEffectiveConcurrencyLimiterSettings(o.ConcurrencyLimiterOptions.Enabled, o.ConcurrencyLimiterOptions.MaxParallelization, o.ConcurrencyLimiterOptions.MaxQueuedActions));
+                new GoogleEffectiveConcurrencyLimiterSettings(o.ConcurrencyLimiterOptions.Enabled, o.ConcurrencyLimiterOptions.MaxParallelizationConcurrentRequests, o.ConcurrencyLimiterOptions.MaxQueuedActionsRequests));
 
         private static GoogleEffectiveCachingSettings ToEffectiveCaching(GoogleCachingOptions o) =>
             new(o.Enabled, o.DefaultTtl, o.MaxEntries, o.SlidingExpiration, o.AbsoluteExpiration);

@@ -38,6 +38,8 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
             SecretManagerTuningOptions.Initialize($"{fullSectionName}:{nameof(SecretManagerTuningOptions)}"); // جديد
         }
 
+
     }
+
 
 }

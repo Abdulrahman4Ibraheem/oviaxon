@@ -6,7 +6,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
     // Region: Effective Runtime Settings / Precedence Resolution
     // =================================================================================================
 
-    public sealed record GoogleEffectiveRetrySettings(
+    internal sealed record GoogleEffectiveRetrySettings(
         bool Enabled,
         int MaxRetries,
         TimeSpan InitialBackoff,
@@ -14,38 +14,38 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         double JitterRatio,
         bool RespectRetryAfter);
 
-    public sealed record GoogleEffectiveCircuitBreakerSettings(
+    internal sealed record GoogleEffectiveCircuitBreakerSettings(
         bool Enabled,
         double FailureRatio,
         int MinimumThroughput,
         TimeSpan SamplingWindowDuration,
         TimeSpan BreakDuration);
 
-    public sealed record GoogleEffectiveRateLimiterSettings(
+    internal sealed record GoogleEffectiveRateLimiterSettings(
         bool Enabled,
         GoogleRateLimiterStrategy Strategy,
         int PermitLimit,
         TimeSpan Window,
         int QueueLimit);
 
-    public sealed record GoogleEffectiveConcurrencyLimiterSettings(
+    internal sealed record GoogleEffectiveConcurrencyLimiterSettings(
         bool Enabled,
         int MaxParallelization,
         int MaxQueuedActions);
 
-    public sealed record GoogleEffectiveResilienceSettings(
+    internal sealed record GoogleEffectiveResilienceSettings(
         GoogleEffectiveCircuitBreakerSettings CircuitBreaker,
         GoogleEffectiveRateLimiterSettings RateLimiter,
         GoogleEffectiveConcurrencyLimiterSettings ConcurrencyLimiter);
 
-    public sealed record GoogleEffectiveTimeoutsSettings(
+    internal sealed record GoogleEffectiveTimeoutsSettings(
         TimeSpan DefaultRequestTimeout,
         TimeSpan CredentialAcquisitionTimeout,
         TimeSpan MetadataServerTimeout,
         TimeSpan HealthCheckTimeout,
         TimeSpan ShutdownGracePeriod);
 
-    public sealed record GoogleEffectiveGrpcTransportSettings(
+    internal sealed record GoogleEffectiveGrpcTransportSettings(
         GoogleGrpcAdapter Adapter,
         bool EnableChannelPooling,
         bool EnableRetries,
@@ -54,7 +54,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         int? MaxReceiveMessageSizeBytes,
         int? MaxSendMessageSizeBytes);
 
-    public sealed record GoogleEffectiveRestTransportSettings(
+    internal sealed record GoogleEffectiveRestTransportSettings(
         GoogleRestAdapter Adapter,
         Uri? BaseUri,
         TimeSpan? HttpClientTimeout,
@@ -62,19 +62,19 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         uint MaxUrlLength,
         bool ValidateParameters);
 
-    public sealed record GoogleEffectiveCachingSettings(
+    internal sealed record GoogleEffectiveCachingSettings(
         bool Enabled,
         TimeSpan? DefaultTtl,
         int? MaxEntries,
         bool SlidingExpiration,
         TimeSpan? AbsoluteExpiration);
 
-    public sealed record GoogleEffectiveHealthCheckSettings(
+    internal sealed record GoogleEffectiveHealthCheckSettings(
         GoogleHealthCheckMode Mode,
         TimeSpan Interval,
         int FailureThreshold);
 
-    public sealed record GoogleEffectiveEndpointSecuritySettings(
+    internal sealed record GoogleEffectiveEndpointSecuritySettings(
         bool EnforceAllowedHosts,
         FrozenSet<string> GloballyAllowedHosts,
         FrozenSet<int> AllowedPorts,
@@ -84,13 +84,13 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         bool AllowSandboxEndpoints,
         bool AllowChinaEndpoints);
 
-    public sealed record GoogleEffectiveSecuritySettings(
+    internal sealed record GoogleEffectiveSecuritySettings(
         bool RequireHttps,
         bool AllowInsecureLocalEndpoints,
         GoogleEffectiveEndpointSecuritySettings EndpointPolicy,
         GoogleCredentialFileSecurityOptions CredentialFilePolicy);
 
-    public sealed record GoogleEffectiveDefaultsSettings(
+    internal sealed record GoogleEffectiveDefaultsSettings(
         string? ProjectId,
         string? UniverseDomain,
         string? QuotaProjectId,
@@ -103,7 +103,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         GoogleEffectiveCachingSettings? DefaultCaching,
         FrozenDictionary<string, string> ApplicationLabels);
 
-    public sealed record GoogleEffectiveClientSettings(
+    internal sealed record GoogleEffectiveClientSettings(
         string? ApplicationName,
         string? Endpoint,
         string? UniverseDomain,
@@ -113,7 +113,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         GoogleEffectiveGrpcTransportSettings Grpc,
         GoogleEffectiveRestTransportSettings Rest);
 
-    public sealed record GoogleEffectiveTelemetrySettings(
+    internal sealed record GoogleEffectiveTelemetrySettings(
         bool EnableMetrics,
         bool EnableTracing,
         bool EnableOtelLogging,
@@ -124,15 +124,35 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         string ServiceVersion,
         FrozenDictionary<string, string> ResourceAttributes);
 
-    public sealed record GoogleEffectiveQuotaSettings(
+    internal sealed record GoogleEffectiveQuotaSettings(
         string? DefaultQuotaProjectId,
         bool EnableQuotaProjectOverride);
 
-    public sealed record GoogleEffectiveServiceSettings(
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ServiceName"></param>
+    /// <param name="Enabled"></param>
+    /// <param name="ProjectId"></param>
+    /// <param name="Region"></param>
+    /// <param name="Location"></param>
+    /// <param name="QuotaProjectId"></param>
+    /// <param name="Endpoint"></param>
+    /// <param name="Transport"></param>
+    /// <param name="Grpc"></param>
+    /// <param name="Rest"></param>
+    /// <param name="Retry"></param>
+    /// <param name="Timeouts"></param>
+    /// <param name="Resilience"></param>
+    /// <param name="Caching"></param>
+    /// <param name="HealthCheck"></param>
+    /// <param name="FailurePolicy"></param>
+    /// <param name="RequestTimeout"></param>
+    /// <param name="KnownHosts"></param>
+    internal sealed record GoogleEffectiveServiceSettings(
         string ServiceName,
         bool Enabled,
         string? ProjectId,
-        string? Region,
         string? Location,
         string? QuotaProjectId,
         string? Endpoint,
@@ -148,12 +168,12 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         TimeSpan RequestTimeout,
         FrozenSet<string> KnownHosts);
 
-    public sealed record GoogleEffectiveServicesSettings(FrozenDictionary<string, GoogleEffectiveServiceSettings> Services)
+    internal sealed record GoogleEffectiveServicesSettings(FrozenDictionary<string, GoogleEffectiveServiceSettings> Services)
     {
         public GoogleEffectiveServiceSettings this[string serviceName] => Services[serviceName];
     }
 
-    public sealed record GoogleEffectiveGoogleCloudSettings(
+    internal sealed record GoogleEffectiveGoogleCloudSettings(
         bool Enabled,
         string? DeploymentLabel,
         GoogleDeploymentEnvironment Environment,
@@ -169,4 +189,5 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         GoogleValidationOptions Validation,
         GoogleKillSwitchOptions KillSwitch,
         GoogleEffectiveServicesSettings Services);
+
 }

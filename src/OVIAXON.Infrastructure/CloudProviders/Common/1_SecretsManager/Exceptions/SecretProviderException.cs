@@ -1,10 +1,36 @@
-﻿
+// ================================================================================
+// ================================= SECRET SERVICES ==============================
+// ================================================================================
+
 namespace OVIAXON.Infrastructure.Cloud
 {
 
-    /// <summary>Base type for every failure surfaced by a secrets manager.</summary>
+    /// <summary>
+    /// استثناء خاص بمزودات الأسرار.
+    /// </summary>
     public class SecretProviderException : Exception
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="message"></param>
+        /// <param name="inner"></param>
+        public SecretProviderException(string message, Exception? inner = null) : base(message, inner)
+        {
+
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="message"></param>
+        /// <param name="innerException"></param>
+        /// <param name="providerName"></param>
+        /// <param name="providerErrorCode"></param>
+        /// <param name="resource"></param>
+        /// <param name="isTransient"></param>
+        /// <param name="retryAfter"></param>
         public SecretProviderException(
             string message,
             Exception? innerException = null,
@@ -12,8 +38,7 @@ namespace OVIAXON.Infrastructure.Cloud
             string? providerErrorCode = null,
             string? resource = null,
             bool isTransient = false,
-            TimeSpan? retryAfter = null)
-            : base(message, innerException)
+            TimeSpan? retryAfter = null) : base(message, innerException)
         {
             ProviderName = providerName;
             ProviderErrorCode = providerErrorCode;
@@ -36,6 +61,7 @@ namespace OVIAXON.Infrastructure.Cloud
 
         /// <summary>Server-suggested wait before retrying, if the provider supplied one.</summary>
         public TimeSpan? RetryAfter { get; }
+
 
     }
 

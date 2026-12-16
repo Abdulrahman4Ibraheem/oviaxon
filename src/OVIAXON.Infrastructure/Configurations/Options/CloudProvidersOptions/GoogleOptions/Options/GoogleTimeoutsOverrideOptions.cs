@@ -25,7 +25,9 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         public TimeSpan? CredentialAcquisitionTimeout { get; set; }
         public TimeSpan? MetadataServerTimeout { get; set; }
         public TimeSpan? HealthCheckTimeout { get; set; }
+        public TimeSpan CleanupTimeout { get; set; }
         public TimeSpan? ShutdownGracePeriod { get; set; }
+
     }
 
 }

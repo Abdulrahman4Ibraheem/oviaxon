@@ -40,6 +40,17 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
                 : new HashSet<string>(value, StringComparer.OrdinalIgnoreCase);
         }
 
+        public HashSet<string> _allowedCustomHosts =
+            new(StringComparer.OrdinalIgnoreCase);
+
+        public HashSet<string> AllowedCustomHosts
+        {
+            get => _allowedCustomHosts;
+            set => _allowedCustomHosts = value is null
+                ? _allowedCustomHosts
+                : new HashSet<string>(value, StringComparer.OrdinalIgnoreCase);
+        }
+
         public HashSet<int> AllowedPorts { get; set; } = [443];
 
         public bool RejectIpLiterals { get; set; } = true;

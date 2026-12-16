@@ -1,4 +1,4 @@
-﻿using Amazon.Auth.AccessControlPolicy;
+using Amazon.Auth.AccessControlPolicy;
 using System.Buffers.Text;
 
 namespace OVIAXON.Infrastructure.Security.Secrets

@@ -26,6 +26,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         public string? DefaultNetworkName { get; set; } = "default";
         public string? DefaultSubnetName { get; set; }
         public string? DefaultSubnetRegion { get; set; }
+        public string? RegionOverride { get; set; }
         public bool EnablePrivateGoogleAccess { get; set; } = true;
         public GoogleVpcFlowLogOptions VpcFlowLogOptions { get; set; } = new();
         public GoogleCloudNatOptions CloudNatOptions { get; set; } = new();

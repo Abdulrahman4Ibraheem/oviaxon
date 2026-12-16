@@ -24,6 +24,8 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         public override string SectionKeyName => "ComputeManagerOptions";
 
         public string? DefaultZone { get; set; }
+        public string? RegionOverride { get; set; }
+        public string? ZoneOverride { get; set; }
         public string? DefaultNetwork { get; set; } = "default";
         public string? DefaultSubnetwork { get; set; }
         public string? DefaultMachineType { get; set; } = "e2-medium";
@@ -35,6 +37,7 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
         public bool EnableSecureBoot { get; set; }
         public List<string> AllowedMachineTypes { get; set; } = [];
         public bool EnforceMachineTypeAllowList { get; set; }
+
     }
 
 }

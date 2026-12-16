@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -78,6 +78,19 @@ namespace OVIAXON.Infrastructure.Common.Helpers
             return value.IndexOfAny(ForbiddenChars) < 0;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsSafe(this ReadOnlySpan<char> value)
+        {
+            // 2. الفحص الخارق: هل يوجد أي محرف *ضمن* القائمة السوداء？
+            //    هذا يمنع المسافات، \0، ومحارف التحكم، ويسمح بكل شيء آخر.
+            //    يتم التنفيذ عبر تعليمات SIMD على مستوى العتاد.
+            return value.IndexOfAny(ForbiddenChars) < 0;
+        }
 
         /// <summary>
         /// check if the span free of :
@@ -111,6 +124,17 @@ namespace OVIAXON.Infrastructure.Common.Helpers
         public static bool IsEmptyOrNotSafe(this ReadOnlySpan<char> value)
         {
             return !IsNotEmptyAndSafe(value);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsNotSafe(this ReadOnlySpan<char> value)
+        {
+            return !IsSafe(value);
         }
 
     }

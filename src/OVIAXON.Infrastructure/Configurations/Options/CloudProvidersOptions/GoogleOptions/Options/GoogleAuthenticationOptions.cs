@@ -19,17 +19,24 @@ namespace OVIAXON.Infrastructure.Configurations.Options.Cloud.GoogleOptions
 
     internal sealed class GoogleAuthenticationOptions : OptionsNodeBase
     {
+        
         public const string SectionName = GoogleConfigurationPaths.Authentication;
-
         public override string SectionKeyName => "AuthenticationOptions";
 
         public GoogleCredentialSource Source { get; set; } = GoogleCredentialSource.ApplicationDefault;
-        public TimeSpan? AcquisitionTimeoutOverride { get; set; }
+
+        /// <summary>Credential acquisition timeout. null = Defaults.AcquisitionTimeout.</summary>
+        public TimeSpan? AcquisitionTimeout { get; set; }   // كان AcquisitionTimeout
+
         public List<string> Scopes { get; set; } = [];
         public bool CreateScopedCredentialsWhenRequired { get; set; } = true;
         public GoogleRetryOptions CredentialRetryOptions { get; set; } = new();
         public bool CacheCredentialInstance { get; set; } = true;
+
+        /// <summary>Refresh the token this long before expiry. null = library default.</summary>
         public TimeSpan? RefreshAhead { get; set; } = TimeSpan.FromMinutes(5);
+
+        /// <summary>Last-resort universe domain (after ClientOptions and Defaults). Must match the credential's universe.</summary>
         public string? UniverseDomainOverride { get; set; }
 
         public GoogleServiceAccountOptions ServiceAccountOptions { get; set; } = new();
